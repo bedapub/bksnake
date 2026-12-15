@@ -26,7 +26,7 @@ rule genome:
         """
         cp -L {input.gz} {output.gz}
         if [[ "{params.custom_fasta}" != "None" ]]; then
-            cat {params.custom_fasta} | gzip -c >> {output.gz}
+            cat {params.custom_fasta} | bgzip -c >> {output.gz}  # bgzip, not gzip: samtools faidx stops at the first non-BGZF block
             gunzip -c {output.gz} > {output.ugz}
             samtools faidx {output.gz}    # gzi
             samtools faidx {output.ugz}   # fai
